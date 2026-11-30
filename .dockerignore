@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!handoff.py
+!scripts/
+!scripts/download_model.py
+!static/
+!static/**
