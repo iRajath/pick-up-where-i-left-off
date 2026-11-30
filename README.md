@@ -25,6 +25,8 @@ The local SQLite volume holds the confirmed transcript, status, action, and orig
 
 While the app is running, run `python3 tests/smoke.py`. It uses short synthetic clips to test real speech recognition, exact and ambiguous project lookup, and original-audio replay. Recreate the container with its volume and run `python3 tests/smoke.py --persistence-only` to check storage. GitHub Actions runs both steps on a clean Ubuntu runner.
 
+Verified on 30 November 2026 using a fresh Ubuntu 24.04 GitHub runner. The initial image build plus healthy startup took **28.5 seconds**. Transcription, generated readback and saved audio passed, including after container recreation. Your first build time will depend on network speed and hardware. [Verification run](https://github.com/iRajath/pick-up-where-i-left-off/actions/runs/46387966800)
+
 ## Run without Docker for development
 
 Use Python 3.12 and install `requirements.txt`. Run `python scripts/download_model.py` once, then `python -m flask --app app run --port 3000`. The model download needs internet access and takes no credentials. For the optional native path overrides, see `.env.example`.

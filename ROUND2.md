@@ -6,9 +6,9 @@ Indian college students working on coding projects can leave a short spoken hand
 
 ## Build and verification
 
-- [ ] Phase 2 — Pinned model and real local transcription verified. Fresh Docker startup and first-build time pending.
+- [x] Phase 2 — Fresh Docker startup and real transcription passed on GitHub Ubuntu. Cold build and healthy startup took 28.512 seconds.
 - [x] Phase 3 — Record, review, save, recall, hear and replay implemented.
-- [ ] Phase 4 — Browser recording, generated readback, microphone denial fallback, two-project recall, and storage across a native process restart verified. Docker volume verification pending.
+- [x] Phase 4 — Browser recording and microphone recovery verified locally. Docker verified two-project voice lookup, ambiguous lookup, audio readback and persistence after container recreation.
 - [ ] Phase 5 — Verify public GitHub, YouTube and PDF; submit once and retain the receipt.
 
 The workspace started empty. The prototype uses a Flask app, SQLite, and the public multilingual Faster Whisper base model. Project and handoff fields are reviewable. The app requires no provider key.
@@ -17,7 +17,7 @@ The workspace started empty. The prototype uses a Flask app, SQLite, and the pub
 
 - Tested with Python 3.12, Gunicorn, the pinned real speech model and synthetic WAV clips. Corrected the model’s transcription of “Meera” through the review step. English was exercised. Hinglish support has not been validated.
 - Pinned PyAV to 16.0.1 after a newer release broke Faster Whisper’s audio decoder. Added a GitHub Actions workflow to measure first startup and verify persistence on Ubuntu.
-- Verified that all pinned Python dependencies resolve on Linux x86_64. Docker is unavailable on this host. First-container timing and replay inside Docker remain pending.
+- Verified that all pinned Python dependencies resolve on Linux x86_64. Docker is unavailable on this host. A clean Ubuntu GitHub Actions runner passed startup and both speech/persistence checks.
 - eSpeak NG in Docker generates the next action as audio. Native macOS verification exercised the same endpoint with the system speech engine.
 - Counted more than 750 lines across original Python, JavaScript, HTML and CSS.
 
@@ -38,4 +38,8 @@ These reports support the problem and existing workarounds. Student adoption and
 - Selectable-text PDF under 10 MB. Include problem, audience, dependencies and launch plan.
 - Optional live URL. Keep submitted links working through 2 December.
 - GitHub: https://github.com/iRajath/pick-up-where-i-left-off. [Demo MP4](output/demo/pick-up-demo.mp4): 56 seconds, captured from the working app with simulated microphone input, ready for YouTube. [Pitch PDF](output/pdf/pick-up-pitch.pdf): five slides, rendered and checked for selectable text. Receipt: pending.
-- GitHub publication and Docker Actions verification are in progress. The user will create and publish the YouTube presentation. Its URL is pending.
+- Public source archive downloaded without credentials and compared with the local application. [Docker verification passed](https://github.com/iRajath/pick-up-where-i-left-off/actions/runs/46387966800) on commit cde2061a1a5b74eee6554b1b2d5c1d14e709e71a. The user will create and publish the YouTube presentation. Its URL is pending.
+
+## Current next action
+
+The user is recording and publishing the YouTube presentation. Add that URL, verify it while signed out, complete the submission checklist, and submit once. Preserve the receipt.
