@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Pick Up Where I Left Off</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-frame">
+      <a class="brand" href="/" aria-label="Pick Up home"><span class="brand-mark" aria-hidden="true">↳</span> Pick Up</a>
+      <span class="storage-note"><span aria-hidden="true"></span> Saved on this device</span>
+    </div>
+  </header>
+  <main class="site-frame">
+    <div class="intro">
+      <h1>Pick up where<br>you left off<span>.</span></h1>
+      <p>Leave a voice note before you step away. Come back to the next thing you meant to do.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel voice-panel" aria-labelledby="voice-heading">
+        <div class="panel-top">
+          <h2 id="voice-heading">Voice workspace</h2>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <div id="idle">
+          <div class="action-group">
+            <button id="capture" class="button primary" type="button"><span aria-hidden="true">●</span> Record a handoff</button>
+            <button id="recall" class="button secondary" type="button"><span aria-hidden="true">↳</span> Ask where I left off</button>
+          </div>
+          <p class="example">“For the Attendance App, login works. Tomorrow, test Meera’s name first.”</p>
+          <label class="select-label" for="project-choice">Recording for an existing project?</label>
+          <select id="project-choice"><option value="">Say the project name or add it in review</option></select>
+          <button id="sample" class="text-button" type="button">Try the sample recording</button>
+        </div>
+
+        <div id="recording" hidden>
+          <p id="record-prompt"></p>
+          <p class="timer" id="timer" aria-label="Recording time">0:00</p>
+          <div class="action-group">
+            <button id="stop" class="button primary" type="button"><span aria-hidden="true">■</span> Finish recording</button>
+            <button id="cancel-recording" class="button secondary" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <form id="review" hidden>
+          <h3>Review your handoff</h3>
+          <label for="project">Project</label>
+          <input id="project" name="project" required maxlength="80" placeholder="e.g. Attendance App">
+          <label for="status">Where you stopped</label>
+          <textarea id="status" name="status" rows="2" maxlength="1500" placeholder="Add the context you’ll need later"></textarea>
+          <label for="next-action">What should you try first when you return?</label>
+          <textarea id="next-action" name="next_action" required rows="2" maxlength="600" placeholder="One concrete action"></textarea>
+          <button id="speak-next" class="text-button" type="button">Say the next step</button>
+          <details>
+            <summary>Original transcript</summary>
+            <p id="transcript"></p>
+          </details>
+          <div class="action-group">
+            <button class="button primary" type="submit">Save handoff</button>
+            <button id="discard" class="button secondary" type="button">Discard</button>
+          </div>
+        </form>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="panel projects-panel" aria-labelledby="projects-heading">
+        <div class="panel-top">
+          <h2 id="projects-heading">Saved projects</h2>
+          <span id="project-count" class="count" aria-label="Saved project count">0</span>
+        </div>
+        <p id="empty">Your handoffs will appear here after you save them.</p>
+        <p id="recall-transcript" class="example" hidden></p>
+        <ul id="projects"></ul>
+        <article id="result" class="result" hidden>
+          <h3 id="result-project" tabindex="-1"></h3>
+          <p id="result-status"></p>
+          <p class="next-label">Next step</p>
+          <p id="result-action"></p>
+          <button id="read" class="button secondary" type="button">Read next step aloud</button>
+          <details>
+            <summary>Replay original recording</summary>
+            <audio id="playback" controls preload="none"></audio>
+          </details>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
