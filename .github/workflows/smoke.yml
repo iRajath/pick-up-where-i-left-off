@@ -1,0 +1,26 @@
+name: Fresh Docker and voice smoke test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cold start without an environment file
+        run: |
+          test ! -e .env
+          time docker compose up -d --wait --wait-timeout 90
+      - name: Transcribe, save and recall
+        run: python3 tests/smoke.py
+      - name: Recreate the container and verify its volume
+        run: |
+          docker compose up -d --force-recreate --wait --wait-timeout 90
+          python3 tests/smoke.py --persistence-only
+      - name: Docker logs
+        if: failure()
+        run: docker compose logs
